@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>事业内核体检表</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+
+  :root {
+    --g1: #0f3d1a;
+    --g2: #1a5c2a;
+    --g3: #2e7d3a;
+    --g4: #4caf50;
+    --g5: #81c784;
+    --g6: #c8e6c9;
+    --g7: #e8f5e9;
+    --cream: #f4f9f4;
+    --text-dark: #0f2414;
+    --text-mid: #2d5a35;
+    --text-light: #5a8a5e;
+    --red: #c0392b;
+    --gold: #8B6914;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #0a2210 0%, #1a5c2a 40%, #2d8a3e 70%, #1e6b2e 100%);
+    padding: 60px 24px 52px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(76,175,80,0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(129,199,132,0.15) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.35);
+    color: rgba(255,255,255,0.75);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 300;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(28px, 6vw, 44px);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.72);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto 28px;
+    font-weight: 300;
+  }
+  .system-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: rgba(255,255,255,0.9);
+    font-size: 12px;
+    padding: 5px 13px;
+    border-radius: 20px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .pill-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--g5);
+  }
+
+  .instructions {
+    max-width: 720px;
+    margin: 36px auto 0;
+    padding: 0 20px;
+  }
+  .instr-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 16px rgba(26,92,42,0.08);
+    border: 1px solid var(--g6);
+  }
+  .instr-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--g2);
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .score-guide {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .sg-item { text-align: center; }
+  .sg-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 600;
+    margin: 0 auto 6px;
+    color: #fff;
+  }
+  .sg-label { font-size: 11px; color: var(--text-light); line-height: 1.4; }
+  .sg1 .sg-num { background: #e0e0e0; color: #666; }
+  .sg2 .sg-num { background: #a5d6a7; color: #1b5e20; }
+  .sg3 .sg-num { background: #66bb6a; }
+  .sg4 .sg-num { background: #43a047; }
+  .sg5 .sg-num { background: #1b5e20; }
+
+  .main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+
+  .section { margin-bottom: 32px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--g6);
+  }
+  .section-icon {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    font-weight: 700;
+    color: #fff;
+  }
+  .sec-1 .section-icon { background: var(--g1); }
+  .sec-2 .section-icon { background: var(--g2); }
+  .sec-3 .section-icon { background: var(--g3); }
+  .sec-4 .section-icon { background: var(--g4); color: #1a3a1e; }
+  .sec-5 .section-icon { background: #388e3c; }
+
+  .section-meta h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 17px; font-weight: 600;
+    color: var(--text-dark); margin-bottom: 2px;
+  }
+  .section-meta span { font-size: 12px; color: var(--text-light); font-weight: 300; }
+  .section-score { margin-left: auto; text-align: right; }
+  .section-score .cur {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 24px; font-weight: 700;
+    color: var(--g2); line-height: 1;
+  }
+  .section-score .max { font-size: 12px; color: var(--text-light); }
+
+  .q-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 8px rgba(26,92,42,0.06);
+    border: 1px solid rgba(200,230,201,0.6);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .q-card:hover { border-color: var(--g5); box-shadow: 0 3px 16px rgba(26,92,42,0.11); }
+  .q-text { font-size: 14.5px; color: var(--text-dark); line-height: 1.65; margin-bottom: 16px; font-weight: 400; }
+  .q-num { display: inline-block; font-size: 11px; font-weight: 600; color: var(--text-light); margin-bottom: 8px; letter-spacing: 0.05em; }
+
+  .rating { display: flex; gap: 8px; }
+  .r-btn {
+    flex: 1; height: 40px;
+    border: 1.5px solid var(--g6);
+    border-radius: 8px;
+    background: var(--cream);
+    cursor: pointer;
+    font-size: 15px; font-weight: 600;
+    color: #9e9e9e;
+    transition: all 0.18s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .r-btn:hover { border-color: var(--g4); color: var(--g3); background: var(--g7); }
+  .r-btn.active { border-color: transparent; color: #fff; background: var(--g2); box-shadow: 0 2px 8px rgba(26,92,42,0.28); }
+  .r-btn[data-v="1"].active { background: #9e9e9e; border-color: transparent; }
+  .r-btn[data-v="2"].active { background: #66bb6a; border-color: transparent; }
+  .r-btn[data-v="3"].active { background: #43a047; border-color: transparent; }
+  .r-btn[data-v="4"].active { background: var(--g2); border-color: transparent; }
+  .r-btn[data-v="5"].active { background: var(--g1); border-color: transparent; }
+
+  .rating-labels { display: flex; justify-content: space-between; margin-top: 6px; padding: 0 2px; }
+  .rating-labels span { font-size: 10px; color: #aaa; }
+
+  .submit-area { margin-top: 8px; text-align: center; }
+  .submit-btn {
+    background: linear-gradient(135deg, var(--g1), var(--g3));
+    color: #fff; border: none;
+    padding: 16px 48px; border-radius: 50px;
+    font-size: 16px; font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 600; cursor: pointer;
+    letter-spacing: 0.06em; transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(26,92,42,0.3);
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(26,92,42,0.38); }
+  .submit-btn:disabled { background: #ccc; box-shadow: none; cursor: not-allowed; transform: none; }
+  .progress-hint { margin-top: 12px; font-size: 13px; color: var(--text-light); }
+  .progress-bar-wrap { height: 4px; background: var(--g6); border-radius: 2px; margin: 16px 0 8px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--g3), var(--g4)); border-radius: 2px; transition: width 0.3s; width: 0%; }
+
+  #results { display: none; max-width: 720px; margin: 0 auto; padding: 20px 20px 60px; }
+
+  .result-hero {
+    background: linear-gradient(135deg, #0a2210, #1a5c2a);
+    border-radius: 20px; padding: 36px 32px;
+    text-align: center; margin-bottom: 24px;
+    position: relative; overflow: hidden;
+  }
+  .result-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(76,175,80,0.2) 0%, transparent 60%);
+  }
+  .result-hero h2 {
+    font-family: 'Noto Serif SC', serif; font-size: 15px;
+    color: rgba(255,255,255,0.65); margin-bottom: 8px;
+    font-weight: 400; letter-spacing: 0.06em; position: relative;
+  }
+  .total-score { font-family: 'Noto Serif SC', serif; font-size: 72px; font-weight: 700; color: #fff; line-height: 1; position: relative; }
+  .total-score span { font-size: 24px; color: rgba(255,255,255,0.55); font-weight: 400; }
+  .result-level {
+    display: inline-block; margin-top: 14px;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+    color: #fff; padding: 6px 20px; border-radius: 20px;
+    font-size: 14px; font-weight: 500; position: relative;
+  }
+  .result-desc { margin-top: 14px; font-size: 14px; color: rgba(255,255,255,0.72); line-height: 1.7; position: relative; }
+
+  .radar-section {
+    background: #fff; border-radius: 16px; padding: 24px;
+    margin-bottom: 20px; box-shadow: 0 2px 12px rgba(26,92,42,0.07);
+    border: 1px solid var(--g6);
+  }
+  .radar-section h3 { font-family: 'Noto Serif SC', serif; font-size: 15px; font-weight: 600; color: var(--text-dark); margin-bottom: 20px; text-align: center; }
+  canvas#radar { display: block; margin: 0 auto; max-width: 300px; }
+
+  .sys-scores { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .sys-score-row {
+    background: #fff; border-radius: 14px; padding: 16px 20px;
+    display: flex; align-items: center; gap: 14px;
+    box-shadow: 0 1px 8px rgba(26,92,42,0.06); border: 1px solid var(--g6);
+  }
+  .sys-score-row.lowest { border-color: #ffcdd2; background: #fff8f8; }
+  .sys-score-row.lowest .sys-bar-fill { background: #e57373; }
+  .sys-icon-sm { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #fff; flex-shrink: 0; }
+  .sys-label-area { flex: 1; min-width: 0; }
+  .sys-label-area h4 { font-size: 14px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+  .sys-bar { height: 8px; background: var(--g6); border-radius: 4px; overflow: hidden; }
+  .sys-bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--g2), var(--g4)); transition: width 0.8s ease; }
+  .sys-score-num { font-family: 'Noto Serif SC', serif; font-size: 20px; font-weight: 700; color: var(--g2); min-width: 48px; text-align: right; flex-shrink: 0; }
+  .sys-score-num small { font-size: 12px; color: var(--text-light); font-weight: 400; }
+
+  .insight-section { margin-bottom: 20px; }
+  .insight-section h3 { font-family: 'Noto Serif SC', serif; font-size: 16px; font-weight: 600; color: var(--text-dark); margin-bottom: 14px; }
+  .insight-card { background: #fff; border-radius: 14px; padding: 20px 22px; margin-bottom: 10px; box-shadow: 0 1px 8px rgba(26,92,42,0.06); border: 1px solid var(--g6); }
+  .insight-card.alert { border-color: #ffcdd2; background: linear-gradient(135deg, #fff8f8, #fff); }
+  .insight-card.strong { border-color: #c8e6c9; background: linear-gradient(135deg, #f1f8f2, #fff); }
+  .ic-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .ic-tag { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.04em; }
+  .ic-tag.alert { background: #ffebee; color: #c62828; }
+  .ic-tag.strong { background: #e8f5e9; color: #1b5e20; }
+  .ic-name { font-size: 15px; font-weight: 600; color: var(--text-dark); }
+  .ic-body { font-size: 13.5px; color: #555; line-height: 1.7; margin-bottom: 10px; }
+  .ic-action { background: var(--g7); border-radius: 8px; padding: 10px 14px; font-size: 13px; color: var(--g2); line-height: 1.65; border-left: 3px solid var(--g3); }
+  .ic-action strong { font-weight: 600; }
+
+  .retry-btn {
+    display: block; width: 100%; max-width: 280px;
+    margin: 28px auto 0; padding: 13px;
+    border: 2px solid var(--g3); border-radius: 50px;
+    background: transparent; color: var(--g2);
+    font-size: 14px; font-weight: 600;
+    font-family: 'Noto Sans SC', sans-serif;
+    cursor: pointer; letter-spacing: 0.04em; transition: all 0.2s;
+  }
+  .retry-btn:hover { background: var(--g7); }
+
+  @media (max-width: 520px) {
+    .sg-num { width: 30px; height: 30px; font-size: 14px; }
+    .sg-label { font-size: 10px; }
+    .rating { gap: 5px; }
+    .r-btn { font-size: 14px; }
+    .total-score { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">事业内核 · 五要素诊断</div>
+  <h1>事业内核体检表</h1>
+  <p>找到你的事业卡点，才能真正动起来。<br>25道题，5分钟，看清你现在缺的是哪块。</p>
+  <div class="system-pills">
+    <div class="pill"><div class="pill-dot"></div>认知系统</div>
+    <div class="pill"><div class="pill-dot"></div>动力系统</div>
+    <div class="pill"><div class="pill-dot"></div>决策系统</div>
+    <div class="pill"><div class="pill-dot"></div>能力系统</div>
+    <div class="pill"><div class="pill-dot"></div>能量系统</div>
+  </div>
+</div>
+
+<div class="instructions">
+  <div class="instr-card">
+    <h2>📋 怎么打分？</h2>
+    <div class="score-guide">
+      <div class="sg-item sg1"><div class="sg-num">1</div><div class="sg-label">完全不是我</div></div>
+      <div class="sg-item sg2"><div class="sg-num">2</div><div class="sg-label">基本不是我</div></div>
+      <div class="sg-item sg3"><div class="sg-num">3</div><div class="sg-label">有时是有时不是</div></div>
+      <div class="sg-item sg4"><div class="sg-num">4</div><div class="sg-label">基本是我</div></div>
+      <div class="sg-item sg5"><div class="sg-num">5</div><div class="sg-label">完全是我</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="main" id="form-area">
+  <div style="margin-bottom:4px;">
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-fill"></div></div>
+    <div style="text-align:right;font-size:11px;color:var(--text-light);" id="progress-text">已完成 0 / 25 题</div>
+  </div>
+
+  <div class="section sec-1" data-section="0">
+    <div class="section-header">
+      <div class="section-icon">01</div>
+      <div class="section-meta"><h3>认知系统</h3><span>往哪干？——你对自己和方向的底层判断</span></div>
+      <div class="section-score"><div class="cur" id="score-0">0</div><div class="max">/ 25</div></div>
+    </div>
+    <div class="q-card"><div class="q-num">01 / 25</div><div class="q-text">我能用一句话清楚说出：我是为谁、解决什么问题、凭什么被选择。</div><div class="rating" data-section="0" data-q="0"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">02 / 25</div><div class="q-text">我知道自己的事业方向是什么，不是因为别人说好，而是因为我真的认为这是我该做的。</div><div class="rating" data-section="0" data-q="1"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">03 / 25</div><div class="q-text">看到一个新机会或风口，我能判断"这适不适合我"，而不是本能地想跟上去。</div><div class="rating" data-section="0" data-q="2"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">04 / 25</div><div class="q-text">我能客观评估自己——知道自己在哪方面真的强，在哪方面还不够，不自大也不妄自菲薄。</div><div class="rating" data-section="0" data-q="3"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">05 / 25</div><div class="q-text">遇到一件事，我习惯问"为什么会这样"和"接下来会怎样"，而不是只看表面现象。</div><div class="rating" data-section="0" data-q="4"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+  </div>
+
+  <div class="section sec-2" data-section="1">
+    <div class="section-header">
+      <div class="section-icon">02</div>
+      <div class="section-meta"><h3>动力系统</h3><span>为什么干？——驱动你持续行动的内在力量</span></div>
+      <div class="section-score"><div class="cur" id="score-1">0</div><div class="max">/ 25</div></div>
+    </div>
+    <div class="q-card"><div class="q-num">06 / 25</div><div class="q-text">即使没有人夸我、没有钱进来、遇到了挫折，我还是愿意继续做这件事，因为它本身对我有意义。</div><div class="rating" data-section="1" data-q="0"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">07 / 25</div><div class="q-text">我有一个清晰的愿景——我能描述出3年后自己在做什么、过什么样的生活，那个画面让我觉得值得。</div><div class="rating" data-section="1" data-q="1"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">08 / 25</div><div class="q-text">做这件事的时候，我不需要刻意逼自己，状态好的时候甚至会主动多做——而不是能推就推。</div><div class="rating" data-section="1" data-q="2"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">09 / 25</div><div class="q-text">我知道自己做这件事，背后最根本的动力是什么——不只是"想赚钱"，是真的想让某些事情发生。</div><div class="rating" data-section="1" data-q="3"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">10 / 25</div><div class="q-text">被打击、受挫、没结果的时候，我能重新找回动力，而不是陷进去很久出不来。</div><div class="rating" data-section="1" data-q="4"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+  </div>
+
+  <div class="section sec-3" data-section="2">
+    <div class="section-header">
+      <div class="section-icon">03</div>
+      <div class="section-meta"><h3>决策系统</h3><span>怎么选？——你做选择的标准和能力</span></div>
+      <div class="section-score"><div class="cur" id="score-2">0</div><div class="max">/ 25</div></div>
+    </div>
+    <div class="q-card"><div class="q-num">11 / 25</div><div class="q-text">我知道自己最重要的3-5个价值观是什么，遇到两难选择时，我会用它们来帮自己判断。</div><div class="rating" data-section="2" data-q="0"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">12 / 25</div><div class="q-text">面对重要决定，我能做到不因为焦虑乱选、不因为别人都这样就跟着选，而是有自己的判断。</div><div class="rating" data-section="2" data-q="1"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">13 / 25</div><div class="q-text">选择之后，我不会反复后悔、不会总觉得"如果选另一个会不会更好"——我能为自己的选择负责。</div><div class="rating" data-section="2" data-q="2"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">14 / 25</div><div class="q-text">我能识别哪些事是"与我的主线相关的"，哪些是"看起来不错但其实在分散我"，并敢于拒绝后者。</div><div class="rating" data-section="2" data-q="3"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">15 / 25</div><div class="q-text">做决定时，我不需要问很多人的意见来获得安全感——我对自己的判断有基本的信任。</div><div class="rating" data-section="2" data-q="4"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+  </div>
+
+  <div class="section sec-4" data-section="3">
+    <div class="section-header">
+      <div class="section-icon">04</div>
+      <div class="section-meta"><h3>能力系统</h3><span>凭什么干？——你能变现的天赋与本事</span></div>
+      <div class="section-score"><div class="cur" id="score-3">0</div><div class="max">/ 25</div></div>
+    </div>
+    <div class="q-card"><div class="q-num">16 / 25</div><div class="q-text">我知道自己有什么能力是"别人做起来很累、我做起来相对轻松"的，而且有人愿意为它付钱。</div><div class="rating" data-section="3" data-q="0"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">17 / 25</div><div class="q-text">我有一个核心能力，在同类人里能排进前20%——不是"什么都会一点"，而是有一项真正拿得出手的。</div><div class="rating" data-section="3" data-q="1"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">18 / 25</div><div class="q-text">我清楚知道我的能力可以帮谁、解决什么问题，并且已经或者知道怎么把它换成钱。</div><div class="rating" data-section="3" data-q="2"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">19 / 25</div><div class="q-text">我不是所有事情都自己扛——我知道什么事该请别人做，把精力集中在最值钱的地方。</div><div class="rating" data-section="3" data-q="3"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">20 / 25</div><div class="q-text">我在持续刻意打磨自己的核心能力，而不是靠运气和积累的老本在撑着。</div><div class="rating" data-section="3" data-q="4"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+  </div>
+
+  <div class="section sec-5" data-section="4">
+    <div class="section-header">
+      <div class="section-icon">05</div>
+      <div class="section-meta"><h3>能量系统</h3><span>靠什么干？——你的身体、情绪与意义感</span></div>
+      <div class="section-score"><div class="cur" id="score-4">0</div><div class="max">/ 25</div></div>
+    </div>
+    <div class="q-card"><div class="q-num">21 / 25</div><div class="q-text">大多数时候我的身体状态是够用的——不是每天靠咖啡续命，不是工作一会儿就感觉被抽干。</div><div class="rating" data-section="4" data-q="0"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">22 / 25</div><div class="q-text">我的情绪不会轻易被别人或者一件小事带乱——我基本能保持稳定，不会动不动就内耗半天。</div><div class="rating" data-section="4" data-q="1"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">23 / 25</div><div class="q-text">做这件事本身会给我充电，而不是纯粹消耗——做完之后，有时候我反而比开始时更有劲。</div><div class="rating" data-section="4" data-q="2"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">24 / 25</div><div class="q-text">我知道什么事情、什么人在消耗我，我有意识地在保护自己的精力，而不是来者不拒。</div><div class="rating" data-section="4" data-q="3"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+    <div class="q-card"><div class="q-num">25 / 25</div><div class="q-text">我感受得到自己做这件事的意义——不是说服自己"这有意义"，而是真的有一种"值得"的感觉。</div><div class="rating" data-section="4" data-q="4"><button class="r-btn" data-v="1">1</button><button class="r-btn" data-v="2">2</button><button class="r-btn" data-v="3">3</button><button class="r-btn" data-v="4">4</button><button class="r-btn" data-v="5">5</button></div><div class="rating-labels"><span>完全不是</span><span>完全是</span></div></div>
+  </div>
+
+  <div class="submit-area">
+    <button class="submit-btn" id="submit-btn" disabled>查看我的事业内核诊断报告</button>
+    <div class="progress-hint" id="submit-hint">请完成全部 25 道题后查看报告</div>
+  </div>
+</div>
+
+<div id="results">
+  <div class="result-hero">
+    <h2>你的事业内核总分</h2>
+    <div class="total-score" id="total-display">0<span> / 125</span></div>
+    <div class="result-level" id="result-level">—</div>
+    <div class="result-desc" id="result-desc">—</div>
+  </div>
+  <div class="radar-section">
+    <h3>五大系统得分雷达</h3>
+    <canvas id="radar" width="300" height="300"></canvas>
+  </div>
+  <div class="sys-scores" id="sys-scores-list"></div>
+  <div class="insight-section">
+    <h3>你的关键卡点 · 行动指南</h3>
+    <div id="insight-cards"></div>
+  </div>
+  <button class="retry-btn" onclick="resetForm()">重新测评</button>
+</div>
+
+<script>
+const SECTIONS=[{name:'认知系统',q:'往哪干？',color:'#0f3d1a'},{name:'动力系统',q:'为什么干？',color:'#1a5c2a'},{name:'决策系统',q:'怎么选？',color:'#2e7d3a'},{name:'能力系统',q:'凭什么干？',color:'#4caf50'},{name:'能量系统',q:'靠什么干？',color:'#388e3c'}];
+const INSIGHTS={0:{weak:{title:'认知系统需要建立',desc:'你现在可能还不太清楚自己该站在哪个位置、为谁创造什么价值——这不是你的错，大多数人从来没被教过"怎么找到自己的事业定位"。',action:'<strong>首要任务：</strong>完成"人生使命三圈交叉"练习——写下你擅长的、你热爱的、市场需要的，找到三者的交叉点。先把这一个问题想清楚，其他的会跟着清晰。'},strong:{title:'认知系统是你的优势',desc:'你对自己和方向有清醒的判断，知道自己该做什么、不该追什么——这是大多数人缺少的底层能力。',action:'<strong>下一步：</strong>在认知清晰的基础上，检查你的动力和决策系统是否跟得上——认知清晰但动力不足，会让方向变成空想。'}},1:{weak:{title:'动力系统需要点燃',desc:'你可能知道该做什么，但就是提不起劲，或者一遇到困难就想放弃——这通常是因为你还没有找到真正属于自己的"为什么"，或者现在的驱动力只是压力和恐惧。',action:'<strong>首要任务：</strong>花30分钟写出你的三年愿景——具体到你每天在哪里、做什么、和谁在一起、你的状态是什么。让那个画面真实到让你有点紧张又很期待。'},strong:{title:'动力系统燃着的',desc:'你有清晰的愿景和内在驱动力，做这件事不需要别人逼——这是长跑最重要的燃料。',action:'<strong>下一步：</strong>检查你的能力和能量系统——有动力但能力不够，会撞墙；有动力但能量透支，会燃尽。'}},2:{weak:{title:'决策系统需要建立标准',desc:'你可能经常陷入选择困难、选完后悔、或者容易被别人影响——这是因为你还没有一套清晰的内心标准，每次都在用别人的尺子量自己的路。',action:'<strong>首要任务：</strong>写出你最重要的5个价值观，对每一个写：它对我意味着什么？上一次我为它做出选择是什么时候？——有了这把尺子，下次遇到选择，对着它量就行了。'},strong:{title:'决策系统很稳',desc:'你有自己的判断标准，不容易被外界声音带跑，选完能负责——这意味着你的事业路线不会轻易跑偏。',action:'<strong>下一步：</strong>稳定的决策系统要配上清晰的认知和足够的能力——否则选得准但干不成，还是会卡住。'}},3:{weak:{title:'能力系统需要锻造',desc:'你可能什么都会一点，但没有一项真正拿得出手的核心能力——或者你有天赋，但还没找到怎么把它换成钱。市场不为潜力付钱，只为结果付钱。',action:'<strong>首要任务：</strong>完成"天赋盘点"——列出10件你做起来不费力但别人觉得难的事，从中找出1个最有变现潜力的，制定接下来100小时的刻意练习计划。'},strong:{title:'能力系统是你的底牌',desc:'你有清晰的核心能力，知道自己能帮谁解决什么问题，而且在持续打磨——这是在市场上站得住脚的根本。',action:'<strong>下一步：</strong>强大的能力要配上清晰的认知定位，才能让对的人找到你。检查你是否能用一句话讲清楚"我凭什么"。'}},4:{weak:{title:'能量系统在漏电',desc:'你可能经常感觉累、提不起劲、做什么都是消耗——其他四个系统再强，能量系统垮了，全部归零。你现在遇到的"执行力差"问题，很可能根源在这里。',action:'<strong>首要任务：</strong>先做一周能量审计——每天结束时记录：今天什么让你充电？什么在耗你？找到最大的漏电点，先堵住它。身体和情绪是一切的底层，不是可以等等再说的事。'},strong:{title:'能量系统充沛',desc:'你的身体状态、情绪稳定性、和做事的意义感都在线——这意味着你有持续作战的底层能力，不容易在中途垮掉。',action:'<strong>下一步：</strong>充沛的能量要用在最值得的地方——检查你的注意力是否放在真正重要的事上，而不是在琐事上消耗。'}}};
+const LEVELS=[{min:100,max:125,label:'内核强健，可以冲了',desc:'你的五大系统整体状态不错，已经具备了在事业上持续发力的内在基础。现在要做的是找到最薄弱的环节，集中修一修，然后全力往前跑。'},{min:75,max:99,label:'内核基本成型，有齿轮需要修',desc:'你在某些系统上已经有了不错的基础，但有1-2个齿轮明显偏弱，正在拖住整体的运转。好消息是：只要修好关键的卡点，整个系统的效率会快速提升。'},{min:50,max:74,label:'内核还在建设中，先把根扎稳',desc:'你的事业内核还不够稳固，在某几个关键系统上存在明显缺口。这不是失败，是你还没有机会把这些东西建起来——现在开始建，比任何时候都不晚。'},{min:0,max:49,label:'先修自己，再谈事业',desc:'目前你的内核系统整体偏弱，继续往外冲只会越来越消耗。最值得做的一件事，是停下来先把自己建好——找到方向、找到动力、修复能量，再出发会走得更远。'}];
+const answers=Array(5).fill(null).map(()=>Array(5).fill(0));
+function sectionScore(s){return answers[s].reduce((a,b)=>a+b,0);}
+function totalAnswered(){return answers.flat().filter(v=>v>0).length;}
+function updateProgress(){const done=totalAnswered();const pct=(done/25)*100;document.getElementById('progress-fill').style.width=pct+'%';document.getElementById('progress-text').textContent=`已完成 ${done} / 25 题`;const btn=document.getElementById('submit-btn');if(done===25){btn.disabled=false;document.getElementById('submit-hint').textContent='全部完成！点击查看你的诊断报告';}else{btn.disabled=true;document.getElementById('submit-hint').textContent=`请完成全部 25 道题（还差 ${25-done} 题）`;}}
+function updateSectionScore(s){document.getElementById('score-'+s).textContent=sectionScore(s);}
+document.querySelectorAll('.rating').forEach(ratingEl=>{const s=parseInt(ratingEl.dataset.section);const q=parseInt(ratingEl.dataset.q);ratingEl.querySelectorAll('.r-btn').forEach(btn=>{btn.addEventListener('click',()=>{const v=parseInt(btn.dataset.v);answers[s][q]=v;ratingEl.querySelectorAll('.r-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');updateSectionScore(s);updateProgress();});});});
+document.getElementById('submit-btn').addEventListener('click',showResults);
+function drawRadar(scores){const canvas=document.getElementById('radar');const ctx=canvas.getContext('2d');const cx=150,cy=150,r=110;const labels=['认知','动力','决策','能力','能量'];const n=5;ctx.clearRect(0,0,300,300);for(let level=1;level<=5;level++){ctx.beginPath();for(let i=0;i<n;i++){const angle=(Math.PI*2*i/n)-Math.PI/2;const rr=r*level/5;const x=cx+Math.cos(angle)*rr;const y=cy+Math.sin(angle)*rr;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.closePath();ctx.strokeStyle=level===5?'#c8e6c9':'#e8f5e9';ctx.lineWidth=level===5?1.5:1;ctx.stroke();}for(let i=0;i<n;i++){const angle=(Math.PI*2*i/n)-Math.PI/2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(angle)*r,cy+Math.sin(angle)*r);ctx.strokeStyle='#c8e6c9';ctx.lineWidth=1;ctx.stroke();}ctx.beginPath();for(let i=0;i<n;i++){const angle=(Math.PI*2*i/n)-Math.PI/2;const rr=r*(scores[i]/25);const x=cx+Math.cos(angle)*rr;const y=cy+Math.sin(angle)*rr;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.closePath();ctx.fillStyle='rgba(26,92,42,0.18)';ctx.fill();ctx.strokeStyle='#1a5c2a';ctx.lineWidth=2.5;ctx.stroke();for(let i=0;i<n;i++){const angle=(Math.PI*2*i/n)-Math.PI/2;const rr=r*(scores[i]/25);const x=cx+Math.cos(angle)*rr;const y=cy+Math.sin(angle)*rr;ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle='#1a5c2a';ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fill();}ctx.font='600 13px Noto Sans SC, sans-serif';ctx.fillStyle='#2d5a35';ctx.textAlign='center';ctx.textBaseline='middle';for(let i=0;i<n;i++){const angle=(Math.PI*2*i/n)-Math.PI/2;const lx=cx+Math.cos(angle)*(r+20);const ly=cy+Math.sin(angle)*(r+20);ctx.fillText(labels[i],lx,ly);}}
+function showResults(){const scores=answers.map((s,i)=>sectionScore(i));const total=scores.reduce((a,b)=>a+b,0);const sorted=scores.map((s,i)=>({s,i})).sort((a,b)=>a.s-b.s);const lowest=sorted.slice(0,2).map(x=>x.i);const highest=sorted.slice(-1).map(x=>x.i);document.getElementById('form-area').style.display='none';const resultsEl=document.getElementById('results');resultsEl.style.display='block';resultsEl.scrollIntoView({behavior:'smooth'});document.getElementById('total-display').innerHTML=`${total}<span> / 125</span>`;const level=LEVELS.find(l=>total>=l.min&&total<=l.max);document.getElementById('result-level').textContent=level.label;document.getElementById('result-desc').textContent=level.desc;setTimeout(()=>drawRadar(scores),100);const list=document.getElementById('sys-scores-list');list.innerHTML='';scores.forEach((sc,i)=>{const isLow=lowest.includes(i);const pct=(sc/25)*100;const div=document.createElement('div');div.className='sys-score-row'+(isLow?' lowest':'');div.innerHTML=`<div class="sys-icon-sm" style="background:${SECTIONS[i].color}">${String(i+1).padStart(2,'0')}</div><div class="sys-label-area"><h4>${SECTIONS[i].name} <small style="font-weight:400;color:#aaa;font-size:12px;">${SECTIONS[i].q}</small>${isLow?' <span style="font-size:11px;color:#e57373;font-weight:400;">⬅ 重点修复</span>':''}</h4><div class="sys-bar"><div class="sys-bar-fill" style="width:${pct}%${isLow?';background:#e57373':''}"></div></div></div><div class="sys-score-num">${sc}<small>/25</small></div>`;list.appendChild(div);});const insightEl=document.getElementById('insight-cards');insightEl.innerHTML='';lowest.forEach(i=>{const info=INSIGHTS[i].weak;const div=document.createElement('div');div.className='insight-card alert';div.innerHTML=`<div class="ic-header"><span class="ic-tag alert">需要优先修复</span><span class="ic-name">${SECTIONS[i].name}</span></div><div class="ic-body">${info.desc}</div><div class="ic-action">💡 ${info.action}</div>`;insightEl.appendChild(div);});highest.forEach(i=>{if(lowest.includes(i))return;const info=INSIGHTS[i].strong;const div=document.createElement('div');div.className='insight-card strong';div.innerHTML=`<div class="ic-header"><span class="ic-tag strong">你的优势系统</span><span class="ic-name">${SECTIONS[i].name}</span></div><div class="ic-body">${info.desc}</div><div class="ic-action">🚀 ${info.action}</div>`;insightEl.appendChild(div);});}
+function resetForm(){for(let s=0;s<5;s++){for(let q=0;q<5;q++){answers[s][q]=0;}document.getElementById('score-'+s).textContent='0';}document.querySelectorAll('.r-btn.active').forEach(b=>b.classList.remove('active'));document.getElementById('results').style.display='none';document.getElementById('form-area').style.display='block';document.getElementById('progress-fill').style.width='0%';document.getElementById('progress-text').textContent='已完成 0 / 25 题';document.getElementById('submit-btn').disabled=true;document.getElementById('submit-hint').textContent='请完成全部 25 道题后查看报告';window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
